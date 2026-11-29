@@ -37,3 +37,7 @@ The app supports one USD bill per browser origin. It neither sends money nor rec
 Leena Joshi supplied the original project proposal, scope, and whole-cent example. Codex drafted the multi-payer extension and remainder fixture arithmetic, implemented the application and tests, and prepared this demo package. The student’s review and live rehearsal should be described based on work actually completed.
 
 The first UI commit (`e5161c9`) failed the TypeScript check on the participant lookups inside the transfer callback. Commit `1899d27` explicitly typed the outer result variable. The build and unit tests then passed.
+
+## Verification run
+
+A clean clone on Node.js 24.22.3 passed `npm ci`, all six Vitest tests, and the production build. A Chromium session at 390 px verified removing and restoring C on the appetizer, entering both payments, both transfer amounts, and persistence after reload.
