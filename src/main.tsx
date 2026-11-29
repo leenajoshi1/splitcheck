@@ -33,7 +33,7 @@ function App() {
     }
   }, [bill]);
 
-  let result;
+  let result: ReturnType<typeof calculate> | undefined;
   let issue;
   try { result = calculate(bill); }
   catch (error) { issue = error instanceof Error ? error.message : 'Could not calculate the bill.'; }
