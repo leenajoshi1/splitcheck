@@ -1,8 +1,11 @@
+type Transfer = { from: number; to: number; cents: number };
+
 export type Bill = {
   people: { id: number; name: string; paid: string }[];
   items: { id: number; name: string; price: string; owners: number[] }[];
   tax: string;
   tip: string;
+  reimbursements?: Transfer[];
 };
 
 export const demo: Bill = {
@@ -62,7 +65,7 @@ export function calculate(bill: Bill) {
   });
   const total = sum(rows.map(row => row.share));
   const paid = sum(rows.map(row => row.paid));
-  const transfers: { from: number; to: number; cents: number }[] = [];
+  const transfers: Transfer[] = [];
   if (paid === total) {
     const debtors = rows.filter(row => row.balance < 0).map(row => ({ id: row.id, left: -row.balance }));
     const creditors = rows.filter(row => row.balance > 0).map(row => ({ id: row.id, left: row.balance }));
@@ -79,5 +82,20 @@ export function calculate(bill: Bill) {
       if (!creditor.left) c++;
     }
   }
-  return { rows, total, paid, transfers };
+  const remaining = transfers.map(transfer => {
+    const reimbursed = sum((bill.reimbursements ?? [])
+      .filter(entry => entry.from === transfer.from && entry.to === transfer.to)
+      .map(entry => entry.cents));
+    return { ...transfer, reimbursed, outstanding: transfer.cents - reimbursed };
+  });
+  return { rows, total, paid, transfers, remaining };
+}
+
+export function recordReimbursement(bill: Bill, from: number, to: number, amount: string): Bill {
+  const value = cents(amount);
+  const transfer = calculate(bill).remaining.find(entry => entry.from === from && entry.to === to);
+  if (!transfer || value <= 0 || value > transfer.outstanding) {
+    throw new Error('Enter a positive reimbursement no larger than the amount still owed.');
+  }
+  return { ...bill, reimbursements: [...(bill.reimbursements ?? []), { from, to, cents: value }] };
 }
