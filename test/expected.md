@@ -13,3 +13,10 @@ Expected transfers: C to A 3050, then C to B 462.
 
 The original bill with 630 tax and 1260 tip gives 1950, 2730, 3510.
 A shared one-cent item with equal weights goes to the first person in bill order.
+
+## Partial reimbursement
+
+After the restaurant payments above, C reimburses A 1000 cents.
+Subtract 1000 from the 3050-cent C-to-A transfer to get 2050 cents.
+The C-to-B transfer stays 462 cents. The remaining total is 2512 cents.
+The restaurant payments and item shares stay as recorded above.
